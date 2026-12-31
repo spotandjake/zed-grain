@@ -6,7 +6,7 @@
 
 ; Neovim: sets 'commentstring' for built-in commenting when treesitter highlights
 ; are active (:help treesitter-highlight-commentstring).
-((program) @_grain (#set! @_grain bo.commentstring "// %s"))
+; ((program) @_grain (#set! @_grain bo.commentstring "// %s"))
 
 ; Comments (`//` line, `/* */` block, `/** */` doc)
 (line_comment) @comment @comment.line @spell
@@ -91,12 +91,19 @@
 
 (void) @constant.builtin
 
-(string) @string
+[
+  (string)
+  (import_path_string)
+] @string
 (char) @character
 (bytes) @string.special
 
-(string
-  (escape_sequence) @string.escape)
+[
+  (string
+    (escape_sequence) @string.escape)
+  (import_path_string
+    (escape_sequence) @string.escape)
+]
 
 (bytes
   (escape_sequence) @string.escape)
@@ -160,6 +167,8 @@
   "throw"
   "assert"
   "fail"
+  "try"
+  "catch"
 ] @keyword.exception
 
 [
@@ -204,7 +213,7 @@
 (non_punned_record_field
   (qualified_identifier) @variable.member)
 
-(application_argument
+(labeled_application_argument
   label: (_) @variable.parameter)
 
 (arrow_type
@@ -292,3 +301,8 @@
     "%"
   ] @operator)
  (#set! priority 110))
+
+(application_expression
+  function: (identifier_expression
+    (qualified_identifier
+      (identifier) @function)))
