@@ -1,4 +1,4 @@
-; Markdown on prose fragments only (margins excluded via grammar).
+; Markdown / Grain injections for doc comments.
 
 ((doc_preamble
   (doc_content_text) @injection.content)
